@@ -260,8 +260,8 @@ export function DashboardPage() {
                 Reliability Analytics Aggregation
               </h2>
               <p className="text-xs text-amber-800">
-                `GET /api/analytics/summary` returns 501 until implemented with Code0 (MTTA, MTTR,
-                and SLA compliance %).
+                <code className="font-mono">GET /api/analytics/summary</code> returns 501 until
+                implemented with Code0 (MTTA, MTTR, and SLA compliance %).
               </p>
             </div>
             <div className="flex gap-4 text-center opacity-60">

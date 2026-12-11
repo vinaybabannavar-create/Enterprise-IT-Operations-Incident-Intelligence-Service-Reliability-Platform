@@ -16,10 +16,14 @@
  */
 export function IncidentFilterBar() {
   return (
-    <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
-      <span className="font-semibold">Incident Filter & Pagination (`TODO(code0)`):</span>{' '}
-      Reserved component placeholder for Code0 implementation (status, severity, service filters,
-      search, and pagination).
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
+      <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-950">
+        TODO(code0)
+      </span>
+      <span>
+        <strong>Incident Filter &amp; Pagination:</strong> Reserved component placeholder for Code0
+        implementation (status, severity, service filters, search, and pagination).
+      </span>
     </div>
   );
 }

@@ -21,14 +21,17 @@ export function SimilarIncidents({ incidentId }) {
 
   if (error?.status === 501) {
     return (
-      <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/70 p-5">
-        <h3 className="text-sm font-semibold text-amber-900">
-          Similar Past Incidents (`TODO(code0)`)
-        </h3>
-        <p className="mt-1 text-xs text-amber-800">
-          Reserved for Code0 implementation (`GET /api/incidents/:id/similar` currently returns
-          501). Once implemented with a MongoDB text index, matching past incidents will appear here
-          automatically.
+      <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-5">
+        <div className="flex items-center gap-2">
+          <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-950">
+            TODO(code0)
+          </span>
+          <h3 className="text-sm font-bold text-amber-950">Similar Past Incidents</h3>
+        </div>
+        <p className="mt-1.5 text-xs text-amber-800">
+          Reserved for Code0 implementation (<code className="font-mono">GET /api/incidents/:id/similar</code>{' '}
+          currently returns 501). Once implemented with a MongoDB text index, matching past
+          incidents will appear here automatically.
         </p>
       </div>
     );
