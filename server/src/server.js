@@ -1,6 +1,8 @@
 const { env } = require('./config/env');
 const { connectDB, disconnectDB } = require('./config/db');
 const createApp = require('./app');
+const monitorJob = require('./jobs/monitor.job');
+const slaJob = require('./jobs/sla.job');
 
 async function startServer() {
   await connectDB(env.MONGODB_URI);
@@ -11,8 +13,13 @@ async function startServer() {
     console.log(`OpsPilot server listening on port ${env.PORT} (${env.NODE_ENV})`);
   });
 
+  monitorJob.startMonitorJob();
+  slaJob.startSlaJob();
+
   const shutdown = async (signal) => {
     console.log(`Received ${signal}, shutting down gracefully...`);
+    monitorJob.stopMonitorJob();
+    slaJob.stopSlaJob();
     server.close(async () => {
       await disconnectDB();
       process.exit(0);
