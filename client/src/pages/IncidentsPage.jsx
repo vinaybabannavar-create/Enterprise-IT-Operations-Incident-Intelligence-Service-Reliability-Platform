@@ -51,8 +51,8 @@ export function IncidentsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Incidents</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Incidents</h1>
+          <p className="mt-0.5 text-sm text-slate-500">
             Track outages, SLA deadlines, ownership, and resolution history.
           </p>
         </div>
@@ -64,7 +64,7 @@ export function IncidentsPage() {
               createMutation.reset();
               setIsCreateOpen(true);
             }}
-            className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+            className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700"
           >
             + Open Incident
           </button>
@@ -80,63 +80,102 @@ export function IncidentsPage() {
           description="Monitor-triggered and manually opened incidents will appear here."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-50">
-                <tr className="text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  <th className="px-4 py-3">Incident</th>
-                  <th className="px-4 py-3">Severity</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Service</th>
-                  <th className="px-4 py-3">Assignee</th>
-                  <th className="px-4 py-3">SLA</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {incidents.map((inc) => (
-                  <tr key={inc.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3">
-                      <Link
-                        to={`/incidents/${inc.id}`}
-                        className="font-semibold text-indigo-600 hover:underline"
-                      >
-                        <span className="font-mono text-xs text-slate-500">
-                          {inc.incidentNumber}
-                        </span>{' '}
-                        {inc.title}
-                      </Link>
-                      <div className="text-xs text-slate-400">
-                        Source: {inc.source} · {new Date(inc.createdAt).toLocaleString()}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <SeverityBadge severity={inc.severity} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={inc.status} />
-                    </td>
-                    <td className="px-4 py-3 text-slate-700">{inc.serviceId?.name || '—'}</td>
-                    <td className="px-4 py-3 text-slate-700">
-                      {inc.assigneeId?.name || 'Unassigned'}
-                    </td>
-                    <td className="px-4 py-3">
-                      {inc.ackBreached || inc.resolveBreached ? (
-                        <span className="rounded bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-800">
-                          Breached
-                        </span>
-                      ) : (
-                        <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
-                          On Track
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <>
+          {/* Mobile Card Layout */}
+          <div className="space-y-3 md:hidden">
+            {incidents.map((inc) => (
+              <Link
+                key={inc.id}
+                to={`/incidents/${inc.id}`}
+                className="block rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-indigo-300"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-slate-500">
+                      {inc.incidentNumber}
+                    </span>
+                    <SeverityBadge severity={inc.severity} />
+                  </div>
+                  <StatusBadge status={inc.status} />
+                </div>
+                <div className="mt-2 text-sm font-bold text-slate-900">{inc.title}</div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>{inc.serviceId?.name || '—'}</span>
+                  <span>{inc.assigneeId?.name || 'Unassigned'}</span>
+                  {inc.ackBreached || inc.resolveBreached ? (
+                    <span className="rounded bg-rose-100 px-2 py-0.5 font-bold text-rose-800">
+                      Breached
+                    </span>
+                  ) : (
+                    <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
+                      On Track
+                    </span>
+                  )}
+                </div>
+              </Link>
+            ))}
           </div>
-        </div>
+
+          {/* Desktop Table Layout */}
+          <div className="hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm md:block">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="bg-slate-50/80">
+                  <tr className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <th className="px-5 py-3.5">Incident</th>
+                    <th className="px-4 py-3.5">Severity</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5">Service</th>
+                    <th className="px-4 py-3.5">Assignee</th>
+                    <th className="px-4 py-3.5">SLA</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {incidents.map((inc) => (
+                    <tr key={inc.id} className="transition hover:bg-slate-50/80">
+                      <td className="px-5 py-3.5">
+                        <Link
+                          to={`/incidents/${inc.id}`}
+                          className="font-semibold text-slate-900 hover:text-indigo-600"
+                        >
+                          <span className="mr-2 font-mono text-xs font-bold text-indigo-600">
+                            {inc.incidentNumber}
+                          </span>
+                          {inc.title}
+                        </Link>
+                        <div className="mt-0.5 text-xs text-slate-400">
+                          {inc.source === 'monitor' ? 'Automated Monitor' : 'Manual'} ·{' '}
+                          {new Date(inc.createdAt).toLocaleString()}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <SeverityBadge severity={inc.severity} />
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <StatusBadge status={inc.status} />
+                      </td>
+                      <td className="px-4 py-3.5 text-slate-700">{inc.serviceId?.name || '—'}</td>
+                      <td className="px-4 py-3.5 text-slate-700">
+                        {inc.assigneeId?.name || 'Unassigned'}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        {inc.ackBreached || inc.resolveBreached ? (
+                          <span className="rounded-md bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-800">
+                            Breached
+                          </span>
+                        ) : (
+                          <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+                            On Track
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
       )}
 
       <CreateIncidentModal
