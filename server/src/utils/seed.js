@@ -23,7 +23,8 @@ async function seedData(options = {}) {
 
   if (reset) {
     await Promise.all([
-      IncidentEvent.deleteMany({}),
+      // Use collection.deleteMany to bypass IncidentEvent's application-level hook during explicit CLI --reset
+      IncidentEvent.collection.deleteMany({}),
       Incident.deleteMany({}),
       Counter.deleteMany({}),
       HealthCheck.deleteMany({}),

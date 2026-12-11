@@ -21,7 +21,7 @@ async function startInMemoryDemo() {
   const slaJob = require('../jobs/sla.job');
 
   await connectDB(env.MONGODB_URI);
-  await seedData({ reset: true });
+  await seedData();
 
   const app = createApp();
   const server = app.listen(env.PORT, () => {
