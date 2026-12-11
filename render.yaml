@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: opspilot
+    env: node
+    plan: free
+    buildCommand: npm --prefix client install && npm --prefix client run build && npm --prefix server install
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: MONITOR_INTERVAL_MS
+        value: "60000"
+      - key: MONITOR_TIMEOUT_MS
+        value: "5000"
+      - key: ALLOW_PRIVATE_TARGETS
+        value: "false"
+      - key: SLA_TIME_SCALE
+        value: "1"
+      - key: SLA_JOB_INTERVAL_MS
+        value: "30000"
+      - key: SEED_ADMIN_EMAIL
+        value: admin@opspilot.local
+      - key: SEED_ADMIN_NAME
+        value: OpsPilot Admin
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
