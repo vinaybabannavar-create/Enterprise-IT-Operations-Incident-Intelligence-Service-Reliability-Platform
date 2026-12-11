@@ -14,7 +14,10 @@ const listIncidentsSchema = {
     status: z.enum(INCIDENT_STATUSES).optional(),
     severity: z.enum(INCIDENT_SEVERITIES).optional(),
     serviceId: z.string().regex(objectIdRegex, 'Invalid serviceId').optional(),
-    source: z.enum(INCIDENT_SOURCES).optional()
+    source: z.enum(INCIDENT_SOURCES).optional(),
+    search: z.string().trim().max(120).optional(),
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(50).default(20)
   })
 };
 

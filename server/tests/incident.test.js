@@ -131,11 +131,11 @@ describe('Incidents, Workflow, Concurrency & Timeline', () => {
       expect.objectContaining({ id: webService._id.toString(), depth: 2 })
     ]);
 
-    // Reserved Code0 endpoint returns 501
     const similar = await request(app)
       .get(`/api/incidents/${res1.body.incident.id}/similar`)
       .set('Cookie', viewerCookie);
-    expect(similar.status).toBe(501);
+    expect(similar.status).toBe(200);
+    expect(similar.body.similarIncidents).toEqual([]);
   });
 
   it('enforces allowed workflow transitions and requires rootCause + fixNotes to resolve', async () => {
@@ -451,5 +451,130 @@ describe('Incidents, Workflow, Concurrency & Timeline', () => {
       statusCode: 405
     });
     await expect(event.deleteOne()).rejects.toMatchObject({ statusCode: 405 });
+  });
+
+  it('returns matching resolved/closed incidents on GET /api/incidents/:id/similar and excludes open/self', async () => {
+    const { engineerCookie, engineer, dbService, apiService } = await seedIncidentContext();
+    await Incident.init();
+
+    const pastResolved = await incidentService.createIncident({
+      title: 'Primary Postgres connection pool saturation',
+      description: 'Exhausted pool connections during peak traffic',
+      severity: 'SEV1',
+      serviceId: dbService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+    await incidentService.transitionIncident(
+      pastResolved.id,
+      { status: 'acknowledged', version: 1 },
+      engineer._id.toString()
+    );
+    await incidentService.transitionIncident(
+      pastResolved.id,
+      { status: 'investigating', version: 2 },
+      engineer._id.toString()
+    );
+    await incidentService.transitionIncident(
+      pastResolved.id,
+      {
+        status: 'resolved',
+        version: 3,
+        rootCause: 'Connection pool leak in worker',
+        fixNotes: 'Patched pool release'
+      },
+      engineer._id.toString()
+    );
+
+    // Unrelated resolved incident
+    const unrelatedResolved = await incidentService.createIncident({
+      title: 'TLS certificate warning on CDN edge',
+      severity: 'SEV4',
+      serviceId: apiService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+    await incidentService.transitionIncident(
+      unrelatedResolved.id,
+      { status: 'acknowledged', version: 1 },
+      engineer._id.toString()
+    );
+    await incidentService.transitionIncident(
+      unrelatedResolved.id,
+      { status: 'investigating', version: 2 },
+      engineer._id.toString()
+    );
+    await incidentService.transitionIncident(
+      unrelatedResolved.id,
+      { status: 'resolved', version: 3, rootCause: 'Cert renewed', fixNotes: 'Reloaded edge' },
+      engineer._id.toString()
+    );
+
+    // Current active incident with matching Postgres connection pool topic
+    const active = await incidentService.createIncident({
+      title: 'Primary Postgres connection pool exhausted again',
+      severity: 'SEV1',
+      serviceId: dbService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+
+    const res = await request(app)
+      .get(`/api/incidents/${active.id}/similar`)
+      .set('Cookie', engineerCookie);
+    expect(res.status).toBe(200);
+    expect(res.body.similarIncidents.map((i) => i.id)).toEqual([pastResolved.id]);
+  });
+
+  it('supports search, status, severity, service filters and pagination on GET /api/incidents', async () => {
+    const { viewerCookie, engineer, dbService, apiService } = await seedIncidentContext();
+
+    await incidentService.createIncident({
+      title: 'Postgres timeout alpha',
+      severity: 'SEV1',
+      serviceId: dbService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+    await incidentService.createIncident({
+      title: 'Orders API latency spike',
+      severity: 'SEV2',
+      serviceId: apiService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+    await incidentService.createIncident({
+      title: 'Postgres disk alert beta',
+      severity: 'SEV3',
+      serviceId: dbService._id.toString(),
+      createdById: engineer._id.toString()
+    });
+
+    const searchRes = await request(app)
+      .get('/api/incidents?search=Postgres')
+      .set('Cookie', viewerCookie);
+    expect(searchRes.status).toBe(200);
+    expect(searchRes.body.incidents).toHaveLength(2);
+    expect(searchRes.body.pagination.total).toBe(2);
+
+    const sevRes = await request(app)
+      .get('/api/incidents?severity=SEV2')
+      .set('Cookie', viewerCookie);
+    expect(sevRes.status).toBe(200);
+    expect(sevRes.body.incidents).toHaveLength(1);
+    expect(sevRes.body.incidents[0].title).toBe('Orders API latency spike');
+
+    const page1 = await request(app)
+      .get('/api/incidents?page=1&limit=2')
+      .set('Cookie', viewerCookie);
+    expect(page1.status).toBe(200);
+    expect(page1.body.incidents).toHaveLength(2);
+    expect(page1.body.pagination).toEqual({
+      total: 3,
+      page: 1,
+      limit: 2,
+      totalPages: 2
+    });
+
+    const page2 = await request(app)
+      .get('/api/incidents?page=2&limit=2')
+      .set('Cookie', viewerCookie);
+    expect(page2.status).toBe(200);
+    expect(page2.body.incidents).toHaveLength(1);
   });
 });

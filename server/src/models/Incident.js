@@ -145,9 +145,7 @@ incidentSchema.index(
 incidentSchema.index({ status: 1, severity: 1, createdAt: -1 });
 incidentSchema.index({ ackBreached: 1, status: 1, ackDeadlineAt: 1 });
 incidentSchema.index({ resolveBreached: 1, status: 1, resolveDeadlineAt: 1 });
-
-// TODO(code0): Add MongoDB text index on { title: 'text', description: 'text', rootCause: 'text' }
-// to power GET /api/incidents/:id/similar past incidents search.
+incidentSchema.index({ title: 'text', description: 'text', rootCause: 'text' });
 
 incidentSchema.set('toJSON', {
   transform: (_doc, ret) => {

@@ -55,9 +55,18 @@ function populateIncidentFields(query) {
 }
 
 /**
- * Lists incidents matching optional filters, sorted newest first.
- * @param {{ status?: string, severity?: string, serviceId?: string, source?: string }} [filters]
- * @returns {Promise<object[]>}
+ * Escapes special RegExp characters in user search strings.
+ * @param {string} value
+ * @returns {string}
+ */
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Lists incidents matching optional filters, search text, and pagination, sorted newest first.
+ * @param {{ status?: string, severity?: string, serviceId?: string, source?: string, search?: string, page?: number, limit?: number }} [filters]
+ * @returns {Promise<{ incidents: object[], pagination: { total: number, page: number, limit: number, totalPages: number } }>}
  */
 async function listIncidents(filters = {}) {
   const query = {};
@@ -65,11 +74,31 @@ async function listIncidents(filters = {}) {
   if (filters.severity) query.severity = filters.severity;
   if (filters.serviceId) query.serviceId = filters.serviceId;
   if (filters.source) query.source = filters.source;
+  if (filters.search) {
+    const pattern = new RegExp(escapeRegex(filters.search), 'i');
+    query.$or = [{ title: pattern }, { incidentNumber: pattern }];
+  }
 
-  const incidents = await populateIncidentFields(
-    Incident.find(query).sort({ createdAt: -1 })
-  );
-  return incidents.map((inc) => inc.toJSON());
+  const page = Math.max(1, Number(filters.page) || 1);
+  const limit = Math.min(50, Math.max(1, Number(filters.limit) || 20));
+  const skip = (page - 1) * limit;
+
+  const [incidents, total] = await Promise.all([
+    populateIncidentFields(
+      Incident.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit)
+    ),
+    Incident.countDocuments(query)
+  ]);
+
+  return {
+    incidents: incidents.map((inc) => inc.toJSON()),
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.max(1, Math.ceil(total / limit))
+    }
+  };
 }
 
 /**
@@ -469,6 +498,43 @@ async function addComment(incidentId, { message }, actorId) {
   return event.toJSON();
 }
 
+/**
+ * Finds up to 5 resolved/closed past incidents similar to the target incident
+ * using MongoDB's full-text search index across title, description, and rootCause.
+ *
+ * @param {string} incidentId
+ * @returns {Promise<object[]>}
+ */
+async function getSimilarIncidents(incidentId) {
+  const target = await Incident.findById(incidentId);
+  if (!target) {
+    throw new AppError(404, 'INCIDENT_NOT_FOUND', 'Incident not found');
+  }
+
+  const searchTerms = `${target.title} ${target.description || ''}`.trim();
+  if (!searchTerms) {
+    return [];
+  }
+
+  await Incident.init();
+
+  const matches = await Incident.find(
+    {
+      _id: { $ne: target._id },
+      status: { $in: ['resolved', 'closed'] },
+      $text: { $search: searchTerms }
+    },
+    {
+      score: { $meta: 'textScore' }
+    }
+  )
+    .populate('serviceId', 'name slug')
+    .sort({ score: { $meta: 'textScore' }, resolvedAt: -1 })
+    .limit(5);
+
+  return matches.map((inc) => inc.toJSON());
+}
+
 module.exports = {
   ALLOWED_TRANSITIONS,
   listIncidents,
@@ -477,5 +543,6 @@ module.exports = {
   transitionIncident,
   assignIncident,
   addComment,
+  getSimilarIncidents,
   runInTransaction
 };

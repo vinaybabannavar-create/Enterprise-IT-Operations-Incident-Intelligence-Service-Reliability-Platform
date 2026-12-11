@@ -208,6 +208,7 @@ async function seedData(options = {}) {
     version: 5,
     rootCause: 'Missing composite index on settlement_entries(merchant_id, created_at)',
     fixNotes: 'Added concurrent composite index and chunked batch job to 500 rows.',
+    createdAt: inc1Created,
     acknowledgedAt: minsAfter(inc1Created, 8),
     resolvedAt: minsAfter(inc1Created, 95),
     closedAt: minsAfter(inc1Created, 110),
@@ -230,6 +231,7 @@ async function seedData(options = {}) {
     version: 4,
     rootCause: 'Idle-in-transaction connections leaked by background retry worker.',
     fixNotes: 'Deployed statement_timeout=15s and restarted leaked worker pods.',
+    createdAt: inc2Created,
     acknowledgedAt: minsAfter(inc2Created, 6),
     resolvedAt: minsAfter(inc2Created, 64),
     ...inc2Sla
@@ -251,6 +253,7 @@ async function seedData(options = {}) {
     version: 4,
     rootCause: 'JWKS cache TTL exceeded key rotation overlap window.',
     fixNotes: 'Reduced JWKS cache TTL to 5 minutes and flushed edge cache.',
+    createdAt: inc3Created,
     acknowledgedAt: minsAfter(inc3Created, 15),
     resolvedAt: minsAfter(inc3Created, 45),
     ...inc3Sla
@@ -270,6 +273,7 @@ async function seedData(options = {}) {
     assigneeId: marcus._id,
     createdById: priya._id,
     version: 3,
+    createdAt: inc4Created,
     acknowledgedAt: minsAfter(inc4Created, 4),
     ...inc4Sla
   });

@@ -2,8 +2,8 @@ const asyncHandler = require('../utils/asyncHandler');
 const incidentService = require('../services/incident.service');
 
 const listIncidents = asyncHandler(async (req, res) => {
-  const incidents = await incidentService.listIncidents(req.query);
-  res.status(200).json({ incidents });
+  const result = await incidentService.listIncidents(req.query);
+  res.status(200).json(result);
 });
 
 const getIncidentById = asyncHandler(async (req, res) => {
@@ -47,25 +47,9 @@ const addComment = asyncHandler(async (req, res) => {
   res.status(201).json({ event });
 });
 
-/**
- * TODO(code0): Implement Similar Past Incidents API
- * Contract:
- * 1. Add a MongoDB text index in Incident.js on { title: 'text', description: 'text', rootCause: 'text' }.
- * 2. Load the target incident by req.params.id (return 404 if not found).
- * 3. Query resolved/closed incidents matching `$text: { $search: target.title }` (excluding target._id),
- *    projecting `textScore` and returning top 5 `{ id, incidentNumber, title, severity, status, rootCause, resolvedAt }`.
- * 4. Return 200 `{ similarIncidents }`.
- */
-const getSimilarIncidents = asyncHandler(async (_req, res) => {
-  res.status(501).json({
-    error: {
-      code: 'NOT_IMPLEMENTED',
-      message: 'Similar past incidents search is reserved for Code0 implementation',
-      details: {
-        todo: 'Add text index on Incident and query top 5 similar resolved/closed incidents'
-      }
-    }
-  });
+const getSimilarIncidents = asyncHandler(async (req, res) => {
+  const similarIncidents = await incidentService.getSimilarIncidents(req.params.id);
+  res.status(200).json({ similarIncidents });
 });
 
 module.exports = {
