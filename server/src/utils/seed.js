@@ -160,12 +160,16 @@ async function seedData(options = {}) {
     lastLatencyMs: 55
   });
 
+  const demoBaseUrl = (
+    process.env.RENDER_EXTERNAL_URL || `http://127.0.0.1:${env.PORT}`
+  ).replace(/\/+$/, '');
+
   const demoTarget = await Service.create({
     name: 'Demo Target Service',
     slug: 'demo-target-service',
     description: 'Built-in OpsPilot demo endpoint controlled from Admin / Dashboard',
     ownerTeamId: coreTeam._id,
-    healthUrl: `http://127.0.0.1:${env.PORT}/api/demo/target`,
+    healthUrl: `${demoBaseUrl}/api/demo/target`,
     status: 'healthy',
     dependsOn: [authApi._id],
     monitoringEnabled: true,

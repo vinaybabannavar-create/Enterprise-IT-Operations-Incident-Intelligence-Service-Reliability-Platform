@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
+const { env } = require('./config/env');
 const apiRoutes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
 const AppError = require('./utils/AppError');
@@ -13,7 +14,16 @@ function createApp() {
   // Trust proxy headers when deployed behind Render's reverse proxy
   app.set('trust proxy', 1);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          // Disable upgrade-insecure-requests on local HTTP so localhost:4000 can load Vite assets
+          upgradeInsecureRequests: env.COOKIE_SECURE ? [] : null
+        }
+      }
+    })
+  );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
