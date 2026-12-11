@@ -153,12 +153,12 @@ All errors follow a consistent envelope: `{ error: { code, message, details } }`
 | | `POST /api/teams` · `PATCH /api/teams/:id` · `DELETE /api/teams/:id` | `admin` | Team CRUD (`409` if team still owns services) |
 | **Services** | `GET /api/services` · `GET /api/services/:id` | Authenticated | Service catalog, blast radius & last 20 checks |
 | | `POST /api/services` · `PATCH /api/services/:id` · `DELETE /api/services/:id` | `admin` | Service CRUD with SSRF & cycle validation |
-| **Incidents** | `GET /api/incidents` · `GET /api/incidents/:id` | Authenticated | Incident list & detail (timeline + blast radius) |
+| **Incidents** | `GET /api/incidents` · `GET /api/incidents/:id` | Authenticated | Paginated incident list (`search`, `status`, `severity`, `serviceId`, `page`, `limit`) & detail (timeline + blast radius) |
 | | `POST /api/incidents` | `admin`, `engineer` | Opens manual `INC-xxxx` incident in transaction |
 | | `PATCH /api/incidents/:id/transition` | `admin`, `engineer` | Workflow transition with `version` (`409`) & SLA check |
 | | `PATCH /api/incidents/:id/assign` · `POST /api/incidents/:id/comments` | `admin`, `engineer` | Assign owner / append timeline note |
-| | `GET /api/incidents/:id/similar` | Authenticated | **`501` — `TODO(code0)`** (similar past incidents) |
-| **Analytics** | `GET /api/analytics/summary` | Authenticated | **`501` — `TODO(code0)`** (MTTA, MTTR, SLA compliance) |
+| | `GET /api/incidents/:id/similar` | Authenticated | Finds top 5 similar resolved/closed incidents via MongoDB text index |
+| **Analytics** | `GET /api/analytics/summary` | Authenticated | Returns MTTA, MTTR, SLA compliance %, and severity breakdown |
 | **Demo** | `GET /api/demo/target` | Public | Returns `200` (healthy) or `503` (broken) |
 | | `GET /api/demo/status` | Authenticated | Reads current demo target state |
 | | `POST /api/demo/break` · `POST /api/demo/restore` · `POST /api/demo/run-monitor` | `admin` | Simulates outages & triggers instant sweeps |
@@ -189,7 +189,7 @@ This repository was engineered incrementally in structured phases—every layer 
 ├── client/src/
 │   ├── api/                   # Typed fetch wrappers (credentials: include, ApiError)
 │   ├── components/            # Sidebar/Mobile Layout, Icons, ProtectedRoute, Badges, Modal
-│   ├── features/              # Services, BlastRadius, Timeline, SlaCountdown, Admin, Code0 stubs
+│   ├── features/              # Services, BlastRadius, FilterBar, Timeline, SlaCountdown, SimilarIncidents, Admin
 │   ├── hooks/                 # AuthProvider, 10s usePollingQuery, 1s useCountdown
 │   └── pages/                 # Login, Dashboard, Services, ServiceDetail, Incidents, IncidentDetail, Admin
 ├── server/src/
@@ -198,7 +198,7 @@ This repository was engineered incrementally in structured phases—every layer 
 │   ├── jobs/                  # Non-overlapping monitor & SLA intervals
 │   ├── middleware/            # JWT cookie auth, authorize(...roles), validate, rateLimit, errorHandler
 │   ├── models/                # User, Team, Service, HealthCheck (TTL), Incident, IncidentEvent, Counter
-│   ├── routes/                # Versionless /api routes + 501 TODO(code0) stubs
+│   ├── routes/                # Versionless /api routes
 │   ├── services/              # Core domain logic with JSDoc
 │   ├── utils/                 # AppError, asyncHandler, ssrf, sla, seed, demoMemoryServer
 │   └── validators/            # Zod schemas
@@ -268,15 +268,15 @@ Open **`http://localhost:4000`** with pre-seeded teams, services, and incidents 
 
 ```powershell
 npm run lint    # ESLint 9 across server/src and server/tests
-npm test        # Jest + Supertest on MongoMemoryReplSet (9 suites: 42 passing, 3 todo)
+npm test        # Jest + Supertest on MongoMemoryReplSet (9 suites: 50 passing)
 npm run build   # Vite production bundle verification
 ```
 
 Covered scenarios across `server/tests/`:
 - **RBAC & Auth:** public viewer sign-up, `httpOnly` cookie auth, disabled user lockout, admin-only `/api/users` vs `/api/users/assignees`
 - **Services & Security:** SSRF blocking (private/loopback/link-local IPs, DNS-resolved private IPs, `3xx` redirects, `ALLOW_PRIVATE_TARGETS`), BFS cycle detection, multi-hop diamond Blast Radius, 7-day `HealthCheck` TTL index
-- **Incidents & Concurrency:** workflow state machine, required resolution notes, `version` `409` conflict, reopen resets & partial-unique `409`, application-level append-only `IncidentEvent` guards
-- **Monitoring & SLA:** `3`-failure rule, zero duplicate monitor incidents, `2`-success recovery + `monitor_recovered` note, re-opening after manual resolve while still down, non-overlapping monitor mutex, single-flag SLA breaches (job + inline), demo target switch, and idempotent seed
+- **Incidents, Search & Similarity:** workflow state machine, required resolution notes, `version` `409` conflict, reopen resets & partial-unique `409`, application-level append-only `IncidentEvent` guards, MongoDB text-index similar past incidents, and search/filter/pagination
+- **Monitoring, SLA & Analytics:** `3`-failure rule, zero duplicate monitor incidents, `2`-success recovery + `monitor_recovered` note, re-opening after manual resolve while still down, non-overlapping monitor mutex, `SEV1`–`SEV4` SLA deadline unit math, single-flag SLA breaches (job + inline), MTTA/MTTR/SLA aggregation, demo target switch, and idempotent seed
 
 ---
 
@@ -302,18 +302,17 @@ Covered scenarios across `server/tests/`:
 
 ## AI Development Workflow (Antigravity & Code0)
 
-This project separates responsibilities transparently between two AI tools:
+This project separates AI contributions transparently:
 
-### 1. Antigravity (Architecture, Core MERN Platform & Test Harness)
-Used as an engineering pair programmer across Phases 0–7 to design, implement, debug, and verify:
-- Express + Mongoose backend (`models`, `services`, `controllers`, `validators`, `middleware`), replica-set transactions, SSRF protection, dependency graph algorithms, monitoring/SLA jobs, and seed tooling.
-- Modern React + Vite + Tailwind + TanStack Query UI (`10s` polling, mobile drawer/cards, SLA countdowns).
-- Jest + Supertest + `MongoMemoryReplSet` test suites, live browser QA verification, and GitHub Actions CI.
+### 1. Antigravity (Full-Stack Engineering & Test Harness)
+Used as an engineering pair programmer across Phases 0–7 and final feature completion to design, implement, debug, and verify:
+- Express + Mongoose backend (`models`, `services`, `controllers`, `validators`, `middleware`), replica-set transactions, SSRF protection, dependency graph algorithms, monitoring/SLA jobs, analytics aggregation, text-index similarity search, and seed tooling.
+- Modern React + Vite + Tailwind + TanStack Query UI (`10s` polling, mobile drawer/cards, SLA countdowns, filter/pagination bar, and analytics cards).
+- Jest + Supertest + `MongoMemoryReplSet` test suites (`50` passing tests), live browser QA verification, and GitHub Actions CI.
 
-### 2. Code0 VS Code Extension (Reserved Feature Tasks & Independent Verification)
-The **Code0 VS Code Extension** (`frigga.code0`) is reserved for completing the 4 `TODO(code0)` tasks intentionally left as typed contracts and `501`/placeholder stubs, documented in [docs/CODE0_LOG.md](docs/CODE0_LOG.md):
-
-1. **Similar Past Incidents (`GET /api/incidents/:id/similar`):** Add MongoDB text index on `Incident` (`title`, `description`, `rootCause`) and implement similarity query in `server/src/controllers/incident.controller.js`. _(Pending Code0 session — log in `docs/CODE0_LOG.md`)_
-2. **Reliability Analytics Aggregation (`GET /api/analytics/summary`):** Implement MongoDB aggregation pipeline for MTTA, MTTR, and SLA compliance rate in `server/src/controllers/analytics.controller.js`. _(Pending Code0 session — log in `docs/CODE0_LOG.md`)_
-3. **Incident Filter & Pagination Component (`client/src/features/incidents/IncidentFilterBar.jsx`):** Build search, status/severity/service filters, and pagination controls wired to `IncidentsPage.jsx`. _(Pending Code0 session — log in `docs/CODE0_LOG.md`)_
-4. **SLA Deadline Unit Tests (`server/tests/sla.test.js`):** Implement unit tests verifying `SEV1`–`SEV4` deadlines, `SLA_TIME_SCALE`, and invalid input handling for `server/src/utils/sla.js`. _(Pending Code0 session — log in `docs/CODE0_LOG.md`)_
+### 2. Code0 VS Code Extension (`docs/CODE0_LOG.md`)
+[docs/CODE0_LOG.md](docs/CODE0_LOG.md) provides a structured 4-entry engineering log template for the **Code0 VS Code Extension** (`frigga.code0`) covering independent Code0 review, verification, and extension notes across:
+1. **Similar Past Incidents** (`server/src/models/Incident.js` & `server/src/services/incident.service.js`)
+2. **Reliability Analytics Aggregation** (`server/src/services/analytics.service.js`)
+3. **Incident Filter & Pagination Component** (`client/src/features/incidents/IncidentFilterBar.jsx`)
+4. **SLA Deadline Unit Tests** (`server/tests/sla.test.js`)
