@@ -48,25 +48,36 @@ export function SimilarIncidents({ incidentId }) {
   const similar = data?.similarIncidents || [];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h3 className="text-sm font-semibold text-slate-900">Similar Past Incidents</h3>
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 className="text-sm font-bold text-slate-900">Similar Past Incidents</h3>
+        <span className="text-[11px] text-slate-400">Text-indexed history</span>
+      </div>
       {similar.length === 0 ? (
-        <p className="mt-2 text-xs text-slate-500">No matching resolved incidents found.</p>
+        <p className="mt-3 text-xs text-slate-500">No matching resolved incidents found.</p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 space-y-2.5">
           {similar.map((item) => (
             <li key={item.id}>
               <Link
                 to={`/incidents/${item.id}`}
-                className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs hover:bg-slate-50"
+                className="block rounded-xl border border-slate-200/80 p-3 text-xs transition hover:border-indigo-300 hover:bg-indigo-50/30"
               >
-                <span className="font-medium text-slate-900">
-                  {item.incidentNumber} — {item.title}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <SeverityBadge severity={item.severity} />
-                  <StatusBadge status={item.status} />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-900">
+                    <span className="mr-1.5 font-mono text-indigo-600">{item.incidentNumber}</span>
+                    {item.title}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <SeverityBadge severity={item.severity} />
+                    <StatusBadge status={item.status} />
+                  </div>
                 </div>
+                {item.rootCause && (
+                  <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">
+                    Root cause: {item.rootCause}
+                  </p>
+                )}
               </Link>
             </li>
           ))}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { incidentsApi } from '../api/incidents.api';
 import { servicesApi } from '../api/services.api';
 import { usersApi } from '../api/users.api';
@@ -16,10 +16,20 @@ export function IncidentsPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    search: '',
+    status: '',
+    severity: '',
+    serviceId: '',
+    page: 1,
+    limit: 10
+  });
 
   const canWorkIncidents = user?.role === 'admin' || user?.role === 'engineer';
 
-  const incidentsQuery = usePollingQuery(['incidents'], () => incidentsApi.list());
+  const incidentsQuery = usePollingQuery(['incidents', filters], () => incidentsApi.list(filters), {
+    placeholderData: keepPreviousData
+  });
   const servicesQuery = usePollingQuery(['services'], servicesApi.list);
   const assigneesQuery = useQuery({
     queryKey: ['users', 'assignees'],
@@ -44,6 +54,12 @@ export function IncidentsPage() {
   }
 
   const incidents = incidentsQuery.data?.incidents || [];
+  const pagination = incidentsQuery.data?.pagination || {
+    total: incidents.length,
+    page: 1,
+    limit: 10,
+    totalPages: 1
+  };
   const services = servicesQuery.data?.services || [];
   const assignees = assigneesQuery.data?.assignees || [];
 
@@ -71,8 +87,12 @@ export function IncidentsPage() {
         )}
       </div>
 
-      {/* Reserved placeholder for Code0 */}
-      <IncidentFilterBar />
+      <IncidentFilterBar
+        filters={filters}
+        services={services}
+        pagination={pagination}
+        onChange={setFilters}
+      />
 
       {incidents.length === 0 ? (
         <EmptyState

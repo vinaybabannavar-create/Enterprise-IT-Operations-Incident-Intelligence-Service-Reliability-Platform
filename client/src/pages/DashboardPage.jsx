@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
 import { servicesApi } from '../api/services.api';
 import { incidentsApi } from '../api/incidents.api';
 import { analyticsApi } from '../api/analytics.api';
@@ -14,12 +13,8 @@ import { IconActivity, IconAlert, IconCheck, IconClock, IconServer } from '../co
 export function DashboardPage() {
   const { user } = useAuth();
   const servicesQuery = usePollingQuery(['services'], servicesApi.list);
-  const incidentsQuery = usePollingQuery(['incidents'], () => incidentsApi.list());
-  const analyticsQuery = useQuery({
-    queryKey: ['analytics', 'summary'],
-    queryFn: analyticsApi.getSummary,
-    retry: false
-  });
+  const incidentsQuery = usePollingQuery(['incidents'], () => incidentsApi.list({ limit: 50 }));
+  const analyticsQuery = usePollingQuery(['analytics', 'summary'], analyticsApi.getSummary);
 
   if (servicesQuery.isLoading || incidentsQuery.isLoading) {
     return <LoadingState label="Loading reliability overview..." />;
@@ -248,63 +243,47 @@ export function DashboardPage() {
 
       {user?.role === 'admin' && <DemoSwitchCard />}
 
-      {/* Analytics summary (501 reserved for Code0, renders live metrics once implemented) */}
-      {analyticsQuery.error?.status === 501 ? (
-        <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="rounded bg-amber-200/70 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900">
-                TODO(code0)
-              </span>
-              <h2 className="mt-1.5 text-sm font-bold text-amber-950">
-                Reliability Analytics Aggregation
-              </h2>
-              <p className="text-xs text-amber-800">
-                <code className="font-mono">GET /api/analytics/summary</code> returns 501 until
-                implemented with Code0 (MTTA, MTTR, and SLA compliance %).
-              </p>
-            </div>
-            <div className="flex gap-4 text-center opacity-60">
-              <div className="rounded-xl bg-white/80 px-3 py-2">
-                <div className="text-[10px] font-semibold uppercase text-slate-500">MTTA</div>
-                <div className="text-sm font-bold text-slate-700">-- min</div>
-              </div>
-              <div className="rounded-xl bg-white/80 px-3 py-2">
-                <div className="text-[10px] font-semibold uppercase text-slate-500">MTTR</div>
-                <div className="text-sm font-bold text-slate-700">-- min</div>
-              </div>
-              <div className="rounded-xl bg-white/80 px-3 py-2">
-                <div className="text-[10px] font-semibold uppercase text-slate-500">SLA</div>
-                <div className="text-sm font-bold text-slate-700">-- %</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : analyticsQuery.data?.summary ? (
+      {/* Reliability Analytics Summary */}
+      {analyticsQuery.data?.summary && (
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-semibold text-slate-900">Reliability Metrics</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-slate-900">Reliability Metrics</h2>
+            {analyticsQuery.data.summary.bySeverity?.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {analyticsQuery.data.summary.bySeverity.map((row) => (
+                  <span
+                    key={row.severity}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                  >
+                    <SeverityBadge severity={row.severity} />
+                    <span>{row.count}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl bg-slate-50 p-4">
-              <div className="text-xs text-slate-500">Mean Time to Acknowledge</div>
+              <div className="text-xs font-medium text-slate-500">Mean Time to Acknowledge</div>
               <div className="mt-1 text-2xl font-bold text-slate-900">
-                {Math.round(analyticsQuery.data.summary.mttaMinutes || 0)} min
+                {analyticsQuery.data.summary.mttaMinutes ?? 0} min
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 p-4">
-              <div className="text-xs text-slate-500">Mean Time to Resolve</div>
+              <div className="text-xs font-medium text-slate-500">Mean Time to Resolve</div>
               <div className="mt-1 text-2xl font-bold text-slate-900">
-                {Math.round(analyticsQuery.data.summary.mttrMinutes || 0)} min
+                {analyticsQuery.data.summary.mttrMinutes ?? 0} min
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 p-4">
-              <div className="text-xs text-slate-500">SLA Compliance</div>
+              <div className="text-xs font-medium text-slate-500">SLA Compliance</div>
               <div className="mt-1 text-2xl font-bold text-emerald-600">
-                {Math.round(analyticsQuery.data.summary.slaComplianceRate || 0)}%
+                {analyticsQuery.data.summary.slaComplianceRate ?? 100}%
               </div>
             </div>
           </div>
         </div>
-      ) : null}
+      )}
 
       {/* Main 2-column Operations Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
