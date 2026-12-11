@@ -2,8 +2,11 @@ const path = require('path');
 const dotenv = require('dotenv');
 const { z } = require('zod');
 
-// Load root .env if present (in production on Render, env vars are injected directly)
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+// Load root .env in non-test environments so local .env overrides (like ALLOW_PRIVATE_TARGETS=true)
+// never leak into Jest test runs.
+if (process.env.NODE_ENV !== 'test') {
+  dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+}
 
 const booleanFromEnv = z
   .union([z.boolean(), z.string()])
