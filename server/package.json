@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node ./node_modules/nodemon/bin/nodemon.js src/server.js",
     "start": "node src/server.js",
+    "seed": "node src/utils/seed.js",
     "test": "node ./node_modules/jest/bin/jest.js --runInBand",
     "lint": "node ./node_modules/eslint/bin/eslint.js src tests"
   },
