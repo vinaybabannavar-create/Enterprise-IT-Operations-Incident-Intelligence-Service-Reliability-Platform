@@ -1,318 +1,924 @@
-<div align="center">
+&#x20;\<div align="center">
 
-# OpsPilot
+# ⚡ OpsPilot
 
 ### Enterprise IT Operations, Incident Intelligence & Service Reliability Platform
 
-*Register services and dependency graphs, detect outages automatically with SSRF-hardened health checks, compute blast radius, enforce SLA deadlines, and preserve an immutable incident timeline.*
+**See the impact. Manage the incident. Restore reliability.**
 
-<p>
-  <a href="https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing">
-    <img src="https://img.shields.io/badge/Demo_Video-Watch_Walkthrough-6366F1?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch Demo Video" />
-  </a>
-  <a href="https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/actions">
-    <img src="https://img.shields.io/badge/CI-Lint_%7C_Jest_%7C_Vite_Build-10B981?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Pipeline" />
-  </a>
-  <a href="#known-limitations">
-    <img src="https://img.shields.io/badge/Deploy-Render_Single_Service-0F172A?style=for-the-badge&logo=render&logoColor=white" alt="Render Deployment" />
-  </a>
-</p>
+OpsPilot is a full-stack IT operations platform designed to help engineering teams monitor services, manage incidents, understand dependency impact, track SLA commitments and maintain a reliable incident history.
 
-<p>
-  <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
-  <img src="https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Node.js_20_LTS-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Query" />
-  <img src="https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white" alt="Zod" />
-  <img src="https://img.shields.io/badge/JWT_httpOnly-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT" />
-  <img src="https://img.shields.io/badge/Jest_%26_Supertest-C21325?style=flat-square&logo=jest&logoColor=white" alt="Jest" />
-</p>
+\<p>
+&#x20; \<a href="[https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing](https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing)">
+&#x20;   \<img src="[https://img.shields.io/badge/▶\_Watch_Project_Demo-6366F1?style=for-the-badge&logo=google-drive&logoColor=white](https://img.shields.io/badge/▶_Watch_Project_Demo-6366F1?style=for-the-badge\&logo=google-drive\&logoColor=white)" alt="Project Demo" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub Repository" />
+&#x20; \</a>
+\</p>
 
-[Demo Video](https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing) · [Architecture](#architecture) · [Workflows](#core-workflows) · [API Reference](#api-reference) · [Build & Commit History](#build-progression--commit-history) · [Quick Start](#setup--installation-windows-powershell) · [AI Usage](#ai-development-workflow-antigravity--code0)
+\<p>
+&#x20; \<img src="[https://img.shields.io/badge/MERN-Full_Stack-47A248?style=flat-square](https://img.shields.io/badge/MERN-Full_Stack-47A248?style=flat-square)" />
+&#x20; \<img src="[https://img.shields.io/badge/Architecture-Layered-6366F1?style=flat-square](https://img.shields.io/badge/Architecture-Layered-6366F1?style=flat-square)" />
+&#x20; \<img src="[https://img.shields.io/badge/API-REST-0EA5E9?style=flat-square](https://img.shields.io/badge/API-REST-0EA5E9?style=flat-square)" />
+&#x20; \<img src="[https://img.shields.io/badge/UI-Responsive-8B5CF6?style=flat-square](https://img.shields.io/badge/UI-Responsive-8B5CF6?style=flat-square)" />
+\</p>
 
-</div>
+\</div>
 
 ---
 
-## Demo & Live Deployment
+## 📌 Table of Contents
 
-- **Walkthrough Demo Video:** [Watch OpsPilot End-to-End Demo on Google Drive](https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing)
-- **Live Render URL:** _[Add deployed Render link here once live]_
+1. [Project Overview](#-project-overview)
+2. [The Problem](#-the-problem)
+3. [Key Features](#-key-features)
+4. [Technology Stack](#-technology-stack)
+5. [System Architecture](#-system-architecture)
+6. [How OpsPilot Works](#-how-opspilot-works)
+7. [Incident Lifecycle](#-incident-lifecycle)
+8. [Monitoring and Recovery](#-automated-monitoring-and-recovery)
+9. [SLA Management](#-sla-management)
+10. [Security and Reliability](#-security-and-reliability)
+11. [API Reference](#-api-reference)
+12. [Project Structure](#-project-structure)
+13. [Installation and Setup](#-installation-and-setup)
+14. [Demo Accounts](#-demo-accounts)
+15. [Testing and Quality Assurance](#-testing-and-quality-assurance)
+16. [Screenshots and Demonstration](#-screenshots-and-demonstration)
+17. [Known Limitations](#-known-limitations)
+18. [AI-Assisted Development](#-ai-assisted-development)
+19. [Future Improvements](#-future-improvements)
+20. [About the Developer](#-about-the-developer)
 
 ---
 
-## Why OpsPilot? (Problem → Engineering Solution)
+## 🚀 Project Overview
 
-| Real Operations Problem | How OpsPilot Solves It |
-|---|---|
-| **Alert fatigue & duplicate tickets** | Requires **3 consecutive failures** before marking a service `down` and opening a single incident, backed by a **MongoDB partial unique index**. |
-| **Hidden downstream outage impact** | Models upstream `dependsOn` edges (rejecting cycles via BFS) and computes the full direct & indirect **Blast Radius** via reverse-dependency BFS. |
-| **Concurrent edits overwriting state** | Enforces explicit **optimistic concurrency (`version`)** on transitions and assignments, returning `409 VERSION_CONFLICT` on stale updates. |
-| **Tampered or lost post-mortem history** | Writes an `IncidentEvent` in the **same MongoDB transaction** as every incident change, guarded by application-level append-only hooks. |
-| **Missed SLA targets between cron runs** | Evaluates `SEV1`–`SEV4` deadlines both in the background SLA sweep and inline on `acknowledge`/`resolve`, flagging each breach once and escalating to the team lead in-app. |
-| **SSRF risks in user-supplied health URLs** | Restricts schemes to `http`/`https`, resolves DNS, blocks private/loopback/link-local CIDRs, and sets `redirect: 'manual'` to reject redirects. |
+Modern applications depend on multiple interconnected services. When one service becomes unavailable, the failure can affect several downstream systems.
+
+OpsPilot brings essential IT operations capabilities into one centralized platform.
+
+It provides a structured environment where administrators and engineers can:
+
+- Register and manage application services.
+- Define relationships between dependent services.
+- Monitor service health automatically.
+- Identify the impact of service failures.
+- Create, assign and track incidents.
+- Monitor acknowledgement and resolution deadlines.
+- Maintain a chronological incident activity timeline.
+- Review operational reliability metrics.
+
+### The engineering objective
+
+Build a practical, maintainable and secure MERN application that demonstrates real-world backend engineering, frontend development, database management, API design, testing and system reliability concepts.
 
 ---
 
-## Architecture
+## 🎯 The Problem
 
-OpsPilot is designed as **one deployable MERN service**: Express serves the `/api/*` endpoints and falls back to the compiled Vite React bundle (`client/dist`) in production, keeping authentication cookies first-party (`httpOnly`, `SameSite=Lax`) without CORS complexity.
+IT operations teams often face several challenges:
+
+| Challenge                                                   | OpsPilot Solution                                                          |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Service outages are detected late.                          | Automated health monitoring with consecutive-failure detection.            |
+| Duplicate incidents create confusion.                       | Database-level protection against duplicate active monitoring incidents.   |
+| Downstream impact is difficult to understand.               | Dependency graph analysis and blast-radius calculation.                    |
+| Multiple engineers may update the same incident.            | Optimistic concurrency control using version numbers.                      |
+| SLA deadlines can be missed.                                | Automated SLA evaluation and in-app escalation.                            |
+| Incident history can become inconsistent.                   | Transaction-based incident events and append-only application protections. |
+| User-provided monitoring URLs can introduce security risks. | URL validation, DNS checks and redirect restrictions.                      |
+
+---
+
+## ✨ Key Features
+
+### 1. Operations Dashboard
+
+A centralized overview of the service environment.
+
+- Service health distribution.
+- Operational KPI cards.
+- Active incident visibility.
+- Live demo target simulator.
+- Periodic data refresh.
+- Quick access to important operations.
+
+### 2. Service Registry
+
+Manage the applications and infrastructure services that make up an environment.
+
+- Register new services.
+- Update service information.
+- Manage ownership and teams.
+- Track service health.
+- View individual service details.
+- Inspect recent health-check history.
+
+### 3. Dependency Mapping and Blast Radius
+
+Understand how services depend on one another.
+
+- Define upstream and downstream dependencies.
+- Detect circular dependencies using graph traversal.
+- Calculate direct and indirect downstream impact.
+- Display multi-hop blast-radius information.
+
+**Example:** If a payment service becomes unavailable, OpsPilot can identify the downstream services that depend on it.
+
+### 4. Incident Management
+
+Manage incidents through a controlled workflow.
+
+- Create incidents manually or through monitoring.
+- Assign incidents to engineers.
+- Set incident severity.
+- Add investigation comments.
+- Record root causes and resolution notes.
+- Reopen resolved incidents when necessary.
+- Maintain a chronological incident timeline.
+
+### 5. Automated Health Monitoring
+
+Monitor registered service endpoints automatically.
+
+- Health checks run at a configured 60-second interval.
+- Each request uses a 5-second timeout.
+- Three consecutive failures mark a service as down.
+- Two consecutive successful checks mark a service as healthy.
+- Duplicate active monitoring incidents are prevented.
+- Recovery is recorded in the incident timeline.
+
+### 6. SLA Management and Escalation
+
+Track acknowledgement and resolution targets according to incident severity.
+
+- Automatic deadline calculation.
+- Background SLA scanning.
+- Inline SLA evaluation during important incident transitions.
+- One-time breach flagging.
+- In-app escalation to the owning team's lead.
+
+### 7. Role-Based Access Control
+
+OpsPilot supports three user roles:
+
+| Role     | Capabilities                                                         |
+| -------- | -------------------------------------------------------------------- |
+| Admin    | Manage users, teams, services, dependencies and incident operations. |
+| Engineer | View operations data and manage assigned or relevant incidents.      |
+| Viewer   | Read-only access to dashboards, services and incidents.              |
+
+Public registration creates viewer accounts. Administrative privileges are managed separately.
+
+### 8. Incident Timeline and Audit History
+
+Important incident activities are recorded as events.
+
+Examples include:
+
+- Incident creation.
+- Status transitions.
+- Assignment changes.
+- Comments and investigation notes.
+- Monitoring recovery events.
+- SLA breach events.
+
+Incident updates and their corresponding timeline events are written within the same MongoDB transaction.
+
+### 9. Reliability Analytics
+
+The analytics API provides operational metrics including:
+
+- Mean Time to Acknowledge (MTTA).
+- Mean Time to Resolve (MTTR).
+- SLA compliance percentage.
+- Incident severity breakdown.
+
+### 10. Responsive User Interface
+
+- Modern operations dashboard.
+- Responsive navigation.
+- Mobile-friendly incident cards.
+- Service and incident detail pages.
+- Workflow progress indicators.
+- SLA countdown displays.
+- Clear status and severity indicators.
+
+---
+
+## 🧰 Technology Stack
+
+OpsPilot uses the MERN stack with additional libraries for validation, security, data fetching and testing.
+
+### Frontend
+
+\<p>   \<img src="[https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React_18-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" /> \</p>
+
+| Technology     | Purpose                                    |
+| -------------- | ------------------------------------------ |
+| React 18       | Component-based user interface             |
+| Vite           | Frontend development and production builds |
+| Tailwind CSS   | Responsive styling                         |
+| React Router   | Client-side navigation                     |
+| TanStack Query | Server-state management and polling        |
+| JavaScript     | Frontend application logic                 |
+
+### Backend
+
+\<p>   \<img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge\&logo=mongoose\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge\&logo=zod\&logoColor=white)" /> \</p>
+
+| Technology | Purpose                            |
+| ---------- | ---------------------------------- |
+| Node.js    | Server-side JavaScript runtime     |
+| Express.js | REST API development               |
+| Mongoose   | MongoDB object modelling           |
+| Zod        | Request and environment validation |
+| JWT        | Authentication                     |
+| bcrypt     | Password hashing                   |
+| Helmet     | HTTP security headers              |
+
+### Database and Testing
+
+\<p>   \<img src="[https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white](https://img.shields.io/badge/Jest-C21325?style=for-the-badge\&logo=jest\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)" /> \</p>
+
+| Technology         | Purpose                                |
+| ------------------ | -------------------------------------- |
+| MongoDB Atlas      | Persistent database                    |
+| MongoMemoryReplSet | In-memory replica-set test environment |
+| Jest               | Automated testing                      |
+| Supertest          | API integration testing                |
+| GitHub Actions     | Continuous integration                 |
+
+---
+
+## 🏗️ System Architecture
+
+OpsPilot follows a layered backend architecture.
+
+The application is deployed as a single service. Express handles API requests and serves the compiled React application in production.
 
 ```mermaid
 flowchart TD
-    Browser["React 18 SPA (Vite + Tailwind + TanStack Query 10s Poll)"] -->|"HTTPS + httpOnly JWT Cookie (/api/*)"| Express["Express App (Helmet CSP + Auth Rate Limiter + Zod)"]
-    Express -->|"Serves Static Build (client/dist)"| Browser
+    User["User / Browser"]
+    UI["React 18 + Vite + Tailwind"]
+    API["Express REST API"]
+    Auth["Authentication & RBAC"]
+    Routes["API Routes"]
+    Controllers["Controllers"]
+    Services["Business Logic Services"]
+    DB[("MongoDB Atlas")]
+    Jobs["Background Monitoring & SLA Jobs"]
+    Target["Monitored Service Endpoints"]
 
-    subgraph Server["Layered Backend Architecture (server/src)"]
-        Routes["Express Routes & RBAC Middleware"] --> Controllers["Thin Controllers (HTTP Mapping Only)"]
-        Controllers --> Services["Domain Services (JSDoc + Transactions + Graph Logic)"]
-        Jobs["Non-Overlapping Jobs (60s Health Monitor & 30s SLA Scanner)"] --> Services
-        ErrorMW["Central Error Handler -> { error: { code, message, details } }"]
-    end
+    User --> UI
+    UI --> API
+    API --> Auth
+    Auth --> Routes
+    Routes --> Controllers
+    Controllers --> Services
+    Services --> DB
+    Jobs --> Services
+    Jobs --> Target
+```
 
-    Routes -.-> ErrorMW
-    Services -->|"Mongoose 8 + Replica Set Transactions"| Atlas[("MongoDB Atlas")]
-    Jobs -->|"HTTP GET (5s Timeout, No Redirects, SSRF Guard)"| Targets["Monitored Endpoints & /api/demo/target"]
+### Backend request flow
+
+1. The frontend sends an API request.
+2. Express receives and routes the request.
+3. Authentication middleware validates the session.
+4. Authorization middleware checks the user's role.
+5. Validation middleware checks the request data.
+6. Controllers handle HTTP-level operations.
+7. Service modules execute business logic.
+8. Mongoose interacts with MongoDB.
+9. The response is returned using a consistent API format.
+
+### Consistent error handling
+
+API errors follow a centralized structure:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The supplied data is invalid.",
+    "details": {}
+  }
+}
 ```
 
 ---
 
-## Core Workflows
+## 🔄 How OpsPilot Works
 
-### 1. Incident Lifecycle State Machine & Concurrency
+The main operational workflow connects service monitoring, incident management and recovery.
+
+```mermaid
+flowchart TD
+    A["Register Application Service"] --> B["Configure Dependencies"]
+    B --> C["Monitor Service Health"]
+    C --> D{"Health Check Result"}
+    D -->|"Healthy"| E["Continue Monitoring"]
+    D -->|"Repeated Failures"| F["Mark Service Down"]
+    F --> G["Create Monitoring Incident"]
+    G --> H["Calculate Blast Radius"]
+    H --> I["Assign Engineer"]
+    I --> J["Acknowledge & Investigate"]
+    J --> K["Track SLA"]
+    K --> L["Record Root Cause & Fix"]
+    L --> M["Resolve Incident"]
+    M --> N["Close or Reopen"]
+```
+
+---
+
+## 🔁 Incident Lifecycle
+
+Incidents follow a controlled state machine.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> open: "Manual Open or 3 Monitor Failures (INC-xxxx)"
-    open --> acknowledged: "Acknowledge (checks Ack SLA)"
-    acknowledged --> investigating: "Start Investigating"
-    investigating --> resolved: "Resolve (requires rootCause + fixNotes, checks Resolve SLA)"
-    resolved --> closed: "Close Incident"
-    resolved --> open: "Reopen (resets timestamps, breach flags & new SLA deadlines)"
+    [*] --> open
+    open --> acknowledged
+    acknowledged --> investigating
+    investigating --> resolved
+    resolved --> closed
+    resolved --> open: Reopen
     closed --> [*]
 ```
 
-- Every transition requires the latest incident `version`; stale mutations return **`409 VERSION_CONFLICT`**.
-- Reopening a `resolved` monitor incident when a newer active monitor incident exists collides safely with the partial unique index and returns **`409 ACTIVE_MONITOR_INCIDENT_EXISTS`** (never `500`).
-- Every state change, assignment, comment, recovery note, and SLA breach writes an immutable `IncidentEvent` inside the **same MongoDB transaction**.
+### Workflow rules
 
-### 2. Automated Monitoring & Recovery Loop (`60s` Interval / `5s` Timeout)
+| Transition                   | Requirement                                   |
+| ---------------------------- | --------------------------------------------- |
+| Open → Acknowledged          | Valid incident version                        |
+| Acknowledged → Investigating | Valid incident version                        |
+| Investigating → Resolved     | Root cause and fix notes required             |
+| Resolved → Closed            | Valid incident version                        |
+| Resolved → Open              | Reopen action with recalculated SLA deadlines |
+
+Every mutation uses optimistic concurrency control.
+
+If an outdated version is submitted, the API returns:
+
+`409 VERSION_CONFLICT`
+
+This prevents stale updates from silently overwriting newer incident information.
+
+---
+
+## ❤️ Automated Monitoring and Recovery
+
+The monitoring engine periodically checks configured service endpoints.
+
+### Monitoring configuration
+
+| Setting                               |      Value |
+| ------------------------------------- | ---------: |
+| Monitoring interval                   | 60 seconds |
+| HTTP request timeout                  |  5 seconds |
+| Consecutive failures to mark down     |          3 |
+| Consecutive successes to mark healthy |          2 |
+| Health-check retention                |     7 days |
+
+### Monitoring workflow
 
 ```mermaid
-flowchart LR
-    Tick["60s Timer Tick (Mutex Lock)"] --> SSRF["Validate URL (http/https + DNS/CIDR check)"]
-    SSRF --> Probe["HTTP GET (5s Timeout, redirect: manual)"]
-    Probe -->|"2xx OK"| Pass["consecutiveSuccesses++"]
-    Probe -->|"Error / Timeout / 3xx / 4xx-5xx"| Fail["consecutiveFailures++"]
-
-    Fail -->|"1–2 failures"| Degraded["Mark Service: degraded"]
-    Fail -->|">= 3 failures"| Down["Mark Service: down"]
-    Down --> ActiveCheck{"Active Monitor Incident Exists?"}
-    ActiveCheck -->|"No (or previous resolved)"| OpenInc["Open 1 Monitor Incident (SEV1) + created Event"]
-    ActiveCheck -->|"Yes"| NoDup["Skip (Partial Unique Index Guard)"]
-
-    Pass -->|"< 2 successes"| KeepState["Keep Current Status"]
-    Pass -->|">= 2 successes"| Healthy["Mark Service: healthy + monitor_recovered Note (Human Resolves)"]
+flowchart TD
+    A["Scheduled Monitoring Tick"] --> B["Validate Monitoring URL"]
+    B --> C["Perform HTTP Health Check"]
+    C --> D{"Response Result"}
+    D -->|"Successful"| E["Increment Success Counter"]
+    D -->|"Failed / Timeout"| F["Increment Failure Counter"]
+    F --> G{"3 Consecutive Failures?"}
+    G -->|"No"| H["Mark Degraded"]
+    G -->|"Yes"| I["Mark Down"]
+    I --> J["Check Existing Active Incident"]
+    J --> K["Create Incident If None Exists"]
+    E --> L{"2 Consecutive Successes?"}
+    L -->|"No"| M["Continue Monitoring"]
+    L -->|"Yes"| N["Mark Healthy & Record Recovery"]
 ```
 
-### 3. Role-Based Access Control (RBAC) & SLA Matrix
-
-| Role | Permissions |
-|---|---|
-| **`admin`** | Full access: manage users & roles, teams & leads, services & dependencies, demo break/restore switch, and all incident actions. |
-| **`engineer`** | Read all dashboards/services/incidents; open, assign, comment on, transition, resolve, close, and reopen incidents. |
-| **`viewer`** | Read-only access across Dashboard, Services, and Incidents (created by public sign-up). |
-
-| Severity | Acknowledge Target | Resolve Target | Breach Action |
-|---|---|---|---|
-| **`SEV1`** | `15` min | `240` min (`4h`) | Flagged once + escalated in-app to owning team's `leadUserId` |
-| **`SEV2`** | `30` min | `480` min (`8h`) | Flagged once + escalated in-app to owning team's `leadUserId` |
-| **`SEV3`** | `120` min (`2h`) | `1440` min (`24h`) | Flagged once + escalated in-app to owning team's `leadUserId` |
-| **`SEV4`** | `480` min (`8h`) | `4320` min (`72h`) | Flagged once + escalated in-app to owning team's `leadUserId` |
-
-*(Deadlines scale proportionally with `SLA_TIME_SCALE` for live demos.)*
+A recovered service does not automatically resolve its incident. An engineer remains responsible for verifying the recovery and resolving the incident.
 
 ---
 
-## API Reference
+## ⏱️ SLA Management
 
-All errors follow a consistent envelope: `{ error: { code, message, details } }`.
+OpsPilot calculates acknowledgement and resolution deadlines according to incident severity.
 
-| Group | Method & Endpoint | Access | Description |
-|---|---|---|---|
-| **Health** | `GET /api/health` | Public | Server & MongoDB connection readiness |
-| **Auth** | `POST /api/auth/signup` | Public (rate-limited) | Creates `viewer` account & sets `httpOnly` cookie |
-| | `POST /api/auth/login` | Public (rate-limited) | Verifies bcrypt password & sets `httpOnly` cookie |
-| | `POST /api/auth/logout` / `GET /api/auth/me` | Public / Authenticated | Clears session cookie / returns current user |
-| **Users** | `GET /api/users` · `POST /api/users` · `PATCH /api/users/:id` | `admin` | Full user, role, team & activation management |
-| | `GET /api/users/assignees` | `admin`, `engineer` | Returns active assignees (`{ id, name }` only) |
-| **Teams** | `GET /api/teams` | Authenticated | Lists teams and escalation leads |
-| | `POST /api/teams` · `PATCH /api/teams/:id` · `DELETE /api/teams/:id` | `admin` | Team CRUD (`409` if team still owns services) |
-| **Services** | `GET /api/services` · `GET /api/services/:id` | Authenticated | Service catalog, blast radius & last 20 checks |
-| | `POST /api/services` · `PATCH /api/services/:id` · `DELETE /api/services/:id` | `admin` | Service CRUD with SSRF & cycle validation |
-| **Incidents** | `GET /api/incidents` · `GET /api/incidents/:id` | Authenticated | Paginated incident list (`search`, `status`, `severity`, `serviceId`, `page`, `limit`) & detail (timeline + blast radius) |
-| | `POST /api/incidents` | `admin`, `engineer` | Opens manual `INC-xxxx` incident in transaction |
-| | `PATCH /api/incidents/:id/transition` | `admin`, `engineer` | Workflow transition with `version` (`409`) & SLA check |
-| | `PATCH /api/incidents/:id/assign` · `POST /api/incidents/:id/comments` | `admin`, `engineer` | Assign owner / append timeline note |
-| | `GET /api/incidents/:id/similar` | Authenticated | Finds top 5 similar resolved/closed incidents via MongoDB text index |
-| **Analytics** | `GET /api/analytics/summary` | Authenticated | Returns MTTA, MTTR, SLA compliance %, and severity breakdown |
-| **Demo** | `GET /api/demo/target` | Public | Returns `200` (healthy) or `503` (broken) |
-| | `GET /api/demo/status` | Authenticated | Reads current demo target state |
-| | `POST /api/demo/break` · `POST /api/demo/restore` · `POST /api/demo/run-monitor` | `admin` | Simulates outages & triggers instant sweeps |
+| Severity | Acknowledgement Target | Resolution Target |
+| -------- | ---------------------: | ----------------: |
+| SEV1     |             15 minutes |       240 minutes |
+| SEV2     |             30 minutes |       480 minutes |
+| SEV3     |            120 minutes |     1,440 minutes |
+| SEV4     |            480 minutes |     4,320 minutes |
+
+### SLA behaviour
+
+- Deadlines are calculated when incidents are created.
+- Acknowledgement and resolution targets are evaluated.
+- Background scanning checks for SLA breaches.
+- Important incident transitions also perform inline SLA evaluation.
+- Each breach is flagged once.
+- Breaches are escalated in-app to the owning team's lead.
+- Reopening an incident recalculates the relevant deadlines.
+
+The `SLA_TIME_SCALE` environment variable can be used to accelerate SLA deadlines during demonstrations.
 
 ---
 
-## Build Progression & Commit History
+## 🔐 Security and Reliability
 
-This repository was engineered incrementally in structured phases—every layer verified with ESLint, Vite builds, and Jest + Supertest on a MongoDB Replica Set:
+Security and data consistency are important parts of OpsPilot's implementation.
 
-| Phase | Scope Delivered | Commits |
-|---|---|---|
-| **Phase 0** | Architecture plan, 7 Mongoose schemas + indexes, API table, risk register | _(Planning milestone)_ |
-| **Phase 1** | Root/server scaffold, Zod env validation, central error handler, `httpOnly` JWT auth, RBAC (`GET /api/users` vs `/assignees`), Jest replica-set harness | [`6d3fc31`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/6d3fc31), [`1f383dd`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/1f383dd) |
-| **Phase 2** | Teams & Services CRUD, 7-day TTL `HealthCheck`, SSRF IP/DNS protection, BFS cycle rejection & reverse-BFS blast radius | [`f563e66`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/f563e66) |
-| **Phase 3** | `Counter`, `Incident` (partial unique index), application-level append-only `IncidentEvent`, SLA deadlines, `version` `409` locking, reopen & inline SLA breach checks | [`db0ed85`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/db0ed85), [`ee87001`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/ee87001) |
-| **Phase 4** | 60s/5s non-overlapping monitor job (`3`-fail / `2`-pass), SLA breach escalation job, `/api/demo/target` switch, `501` Code0 analytics stub | [`52b233d`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/52b233d), [`cc9b12b`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/cc9b12b) |
-| **Phase 5** | React 18 + Vite + Tailwind + TanStack Query (`10s` polling) screens, live SLA countdowns, responsive mobile UI & Code0 placeholders | [`cc4ed46`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/cc4ed46), [`c0a6fe1`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/c0a6fe1) |
-| **Phase 6** | Idempotent `seed.js`, seed verification suite, GitHub Actions CI (`.github/workflows/ci.yml`), single-service `render.yaml` | [`1d06753`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/1d06753), [`6840d4a`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/6840d4a) |
-| **Phase 7 & QA** | Comprehensive `README.md`, local HTTP Helmet CSP fix, `RENDER_EXTERNAL_URL` seed support, enterprise UI upgrade, Jest `.env` isolation, `demo:memory` preview & live browser QA polish | [`4c276f1`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/4c276f1), [`fe3bd56`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/fe3bd56), [`fdd8379`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/fdd8379), [`56a723d`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/56a723d), [`3f07998`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/3f07998), [`4816ae0`](https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform/commit/4816ae0) |
+### Authentication and access control
+
+- JWT-based authentication.
+- HTTP-only authentication cookies.
+- SameSite cookie configuration.
+- bcrypt password hashing.
+- Role-based authorization.
+- Authentication rate limiting.
+- Disabled-user access protection.
+
+### Monitoring URL protection
+
+User-configured health-check URLs are treated as untrusted input.
+
+The application:
+
+- Restricts URLs to HTTP and HTTPS.
+- Rejects embedded credentials.
+- Resolves DNS records before health-check requests.
+- Blocks private, loopback and link-local destinations.
+- Rejects redirects using manual redirect handling.
+- Revalidates URLs when monitoring checks execute.
+
+### Database consistency
+
+- MongoDB transactions for important incident operations.
+- Optimistic concurrency using incident versions.
+- Partial unique indexes to prevent duplicate active monitor incidents.
+- Application-level append-only protections for incident events.
+- Database indexes for query performance and retention.
 
 ---
 
-## Repository Structure
+## 🔌 API Reference
+
+All API routes use the `/api` prefix.
+
+### Health and Authentication
+
+| Method | Endpoint           | Access           |
+| ------ | ------------------ | ---------------- |
+| GET    | `/api/health`      | Public           |
+| POST   | `/api/auth/signup` | Public           |
+| POST   | `/api/auth/login`  | Public           |
+| POST   | `/api/auth/logout` | Public / Session |
+| GET    | `/api/auth/me`     | Authenticated    |
+
+### User Management
+
+| Method | Endpoint               | Access           |
+| ------ | ---------------------- | ---------------- |
+| GET    | `/api/users`           | Admin            |
+| POST   | `/api/users`           | Admin            |
+| PATCH  | `/api/users/:id`       | Admin            |
+| GET    | `/api/users/assignees` | Admin / Engineer |
+
+### Teams
+
+| Method | Endpoint         | Access        |
+| ------ | ---------------- | ------------- |
+| GET    | `/api/teams`     | Authenticated |
+| POST   | `/api/teams`     | Admin         |
+| PATCH  | `/api/teams/:id` | Admin         |
+| DELETE | `/api/teams/:id` | Admin         |
+
+### Services
+
+| Method | Endpoint            | Access        |
+| ------ | ------------------- | ------------- |
+| GET    | `/api/services`     | Authenticated |
+| GET    | `/api/services/:id` | Authenticated |
+| POST   | `/api/services`     | Admin         |
+| PATCH  | `/api/services/:id` | Admin         |
+| DELETE | `/api/services/:id` | Admin         |
+
+### Incidents
+
+| Method | Endpoint                        | Access           |
+| ------ | ------------------------------- | ---------------- |
+| GET    | `/api/incidents`                | Authenticated    |
+| GET    | `/api/incidents/:id`            | Authenticated    |
+| POST   | `/api/incidents`                | Admin / Engineer |
+| PATCH  | `/api/incidents/:id/transition` | Admin / Engineer |
+| PATCH  | `/api/incidents/:id/assign`     | Admin / Engineer |
+| POST   | `/api/incidents/:id/comments`   | Admin / Engineer |
+| GET    | `/api/incidents/:id/similar`    | Authenticated    |
+
+Incident listing supports search, status, severity, service filtering and pagination.
+
+### Analytics and Demo
+
+| Method | Endpoint                 | Access        |
+| ------ | ------------------------ | ------------- |
+| GET    | `/api/analytics/summary` | Authenticated |
+| GET    | `/api/demo/target`       | Public        |
+| GET    | `/api/demo/status`       | Authenticated |
+| POST   | `/api/demo/break`        | Admin         |
+| POST   | `/api/demo/restore`      | Admin         |
+| POST   | `/api/demo/run-monitor`  | Admin         |
+
+---
+
+## 📁 Project Structure
 
 ```text
-├── .github/workflows/ci.yml   # GitHub Actions: ESLint, Jest replica-set suite, Vite build
-├── client/src/
-│   ├── api/                   # Typed fetch wrappers (credentials: include, ApiError)
-│   ├── components/            # Sidebar/Mobile Layout, Icons, ProtectedRoute, Badges, Modal
-│   ├── features/              # Services, BlastRadius, FilterBar, Timeline, SlaCountdown, SimilarIncidents, Admin
-│   ├── hooks/                 # AuthProvider, 10s usePollingQuery, 1s useCountdown
-│   └── pages/                 # Login, Dashboard, Services, ServiceDetail, Incidents, IncidentDetail, Admin
-├── server/src/
-│   ├── config/                # Zod env config (isolated from .env during test), Mongoose DB
-│   ├── controllers/           # Thin HTTP handlers
-│   ├── jobs/                  # Non-overlapping monitor & SLA intervals
-│   ├── middleware/            # JWT cookie auth, authorize(...roles), validate, rateLimit, errorHandler
-│   ├── models/                # User, Team, Service, HealthCheck (TTL), Incident, IncidentEvent, Counter
-│   ├── routes/                # Versionless /api routes
-│   ├── services/              # Core domain logic with JSDoc
-│   ├── utils/                 # AppError, asyncHandler, ssrf, sla, seed, demoMemoryServer
-│   └── validators/            # Zod schemas
-├── server/tests/              # 9 Jest + Supertest suites on MongoMemoryReplSet
-├── docs/CODE0_LOG.md          # Engineering log for Code0 VS Code tasks
-├── render.yaml                # Single-service Render deployment blueprint
-└── .env.example               # Documented environment template
+OpsPilot/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── client/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── features/
+│       ├── hooks/
+│       └── pages/
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── jobs/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── validators/
+│   │
+│   └── tests/
+│
+├── docs/
+│   └── CODE0_LOG.md
+│
+├── .env.example
+├── render.yaml
+└── README.md
 ```
+
+### Architecture responsibilities
+
+| Folder                   | Responsibility                               |
+| ------------------------ | -------------------------------------------- |
+| `client/src/api`         | Frontend API communication                   |
+| `client/src/components`  | Shared UI components                         |
+| `client/src/features`    | Feature-specific UI modules                  |
+| `client/src/hooks`       | Authentication and reusable hooks            |
+| `client/src/pages`       | Application pages                            |
+| `server/src/config`      | Environment and database configuration       |
+| `server/src/controllers` | HTTP request handling                        |
+| `server/src/jobs`        | Scheduled monitoring and SLA tasks           |
+| `server/src/middleware`  | Authentication, authorization and validation |
+| `server/src/models`      | MongoDB schemas and indexes                  |
+| `server/src/routes`      | API route definitions                        |
+| `server/src/services`    | Core business logic                          |
+| `server/src/utils`       | Shared utility functions                     |
+| `server/src/validators`  | Request validation schemas                   |
+| `server/tests`           | Automated backend and API tests              |
 
 ---
 
-## Setup & Installation (Windows PowerShell)
+## 💻 Installation and Setup
+
+Follow these steps to run OpsPilot locally on Windows.
 
 ### Prerequisites
-- **Node.js 20 LTS** (`node -v`)
-- **MongoDB Atlas** cluster URI (or use `npm run demo:memory` for zero-setup local preview)
 
-### 1. Clone & Install
+Install the following:
+
+- Node.js 20 LTS.
+- npm.
+- MongoDB Atlas account, or use the in-memory demo mode.
+
+Check your installations:
+
+```powershell
+node -v
+npm -v
+```
+
+### Step 1 — Clone the repository
+
 ```powershell
 git clone https://github.com/vinaybabannavar-create/Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform.git
-cd Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform
 
+cd Enterprise-IT-Operations-Incident-Intelligence-Service-Reliability-Platform
+```
+
+### Step 2 — Install dependencies
+
+```powershell
 npm --prefix server install
 npm --prefix client install
 ```
 
-### 2. Configure Environment Variables
+### Step 3 — Configure environment variables
+
+Create your local environment file:
+
 ```powershell
 Copy-Item .env.example .env
+```
+
+Open the file:
+
+```powershell
 notepad .env
 ```
-Update `.env` with:
-- `MONGODB_URI` — your MongoDB Atlas connection string
-- `JWT_SECRET` — a strong random string (32+ characters)
-- `ALLOW_PRIVATE_TARGETS=true` — for testing `/api/demo/target` on `localhost` locally (`false` in production)
-- Optional: `SLA_TIME_SCALE=0.05` to accelerate SLA countdowns during demos
 
-### 3. Seed Sample Data & Run
+Configure the required values:
 
-#### Option A — Persistent MongoDB Atlas (Recommended)
+| Variable                | Description                                     |
+| ----------------------- | ----------------------------------------------- |
+| `MONGODB_URI`           | MongoDB Atlas connection string                 |
+| `JWT_SECRET`            | Strong secret used for JWT signing              |
+| `ALLOW_PRIVATE_TARGETS` | Allows local private targets during development |
+| `SLA_TIME_SCALE`        | Optional SLA timing multiplier                  |
+
+Example development configuration:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
+ALLOW_PRIVATE_TARGETS=true
+SLA_TIME_SCALE=0.05
+```
+
+**Important:** Never commit your actual `.env` file, MongoDB credentials or JWT secret to GitHub. Use `ALLOW_PRIVATE_TARGETS=false` in production.
+
+### Step 4 — Seed sample data
+
+For persistent MongoDB Atlas storage:
+
 ```powershell
 npm run seed
+```
+
+The seed process creates sample users, teams, services and incidents.
+
+### Step 5 — Build the frontend
+
+```powershell
 npm run build
+```
+
+### Step 6 — Start the application
+
+```powershell
 npm start
 ```
-Open **`http://localhost:4000`**. *(For hot-reload development, run `npm run dev:server` and `npm run dev:client` in two terminals and open `http://localhost:5173`.)*
 
-#### Option B — Zero-Setup In-Memory Preview (No Atlas Required)
+Open your browser:
+
+```text
+http://localhost:4000
+```
+
+### Alternative — In-memory demo mode
+
+If you want to explore the application without configuring MongoDB Atlas:
+
 ```powershell
 npm run build
 npm run demo:memory
 ```
-Open **`http://localhost:4000`** with pre-seeded teams, services, and incidents (data resets on stop).
 
-### Seeded Demo Accounts
-| Role | Email | Password |
-|---|---|---|
-| **Admin** | `admin@opspilot.local` | `ChangeMe123!` |
-| **Engineer** | `priya@opspilot.local` | `Engineer123!` |
-| **Viewer** | `viewer@opspilot.local` | `Viewer123!` |
+Then open:
 
-*(Or use the one-click quick-fill buttons on the Login page.)*
-
----
-
-## Testing & Quality Checks
-
-```powershell
-npm run lint    # ESLint 9 across server/src and server/tests
-npm test        # Jest + Supertest on MongoMemoryReplSet (9 suites: 50 passing)
-npm run build   # Vite production bundle verification
+```text
+http://localhost:4000
 ```
 
-Covered scenarios across `server/tests/`:
-- **RBAC & Auth:** public viewer sign-up, `httpOnly` cookie auth, disabled user lockout, admin-only `/api/users` vs `/api/users/assignees`
-- **Services & Security:** SSRF blocking (private/loopback/link-local IPs, DNS-resolved private IPs, `3xx` redirects, `ALLOW_PRIVATE_TARGETS`), BFS cycle detection, multi-hop diamond Blast Radius, 7-day `HealthCheck` TTL index
-- **Incidents, Search & Similarity:** workflow state machine, required resolution notes, `version` `409` conflict, reopen resets & partial-unique `409`, application-level append-only `IncidentEvent` guards, MongoDB text-index similar past incidents, and search/filter/pagination
-- **Monitoring, SLA & Analytics:** `3`-failure rule, zero duplicate monitor incidents, `2`-success recovery + `monitor_recovered` note, re-opening after manual resolve while still down, non-overlapping monitor mutex, `SEV1`–`SEV4` SLA deadline unit math, single-flag SLA breaches (job + inline), MTTA/MTTR/SLA aggregation, demo target switch, and idempotent seed
+**Note:** In-memory demo data resets when the process stops.
+
+### Development mode
+
+For frontend and backend development with hot reload, open two terminals.
+
+Terminal 1:
+
+```powershell
+npm run dev:server
+```
+
+Terminal 2:
+
+```powershell
+npm run dev:client
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-## Screenshots & Demo Checklist
+## 🔑 Demo Accounts
 
-> **Demo Video:** [Watch OpsPilot Walkthrough](https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing)
+The following accounts are created by the development seed process.
 
-- `[ ]` **Login Screen** — Split-screen hero, Viewer Sign-Up toggle, and quick-fill demo accounts
-- `[ ]` **Operations Dashboard** — Health status banner, KPI distribution bar, Live Demo Target Simulator, Active Incidents
-- `[ ]` **Service Detail** — Upstream dependencies, multi-hop Blast Radius tree, and 7-day TTL Health Check history
-- `[ ]` **Incident Detail** — 5-step Workflow Progress Stepper, live SLA Countdown, Append-Only Timeline, and `409` optimistic lock actions
-- `[ ]` **Admin Console** — Users & RBAC table, Teams & Escalation Leads, and Demo Target Break/Restore controls
+| Role     | Email                   | Password       |
+| -------- | ----------------------- | -------------- |
+| Admin    | `admin@opspilot.local`  | `ChangeMe123!` |
+| Engineer | `priya@opspilot.local`  | `Engineer123!` |
+| Viewer   | `viewer@opspilot.local` | `Viewer123!`   |
 
----
+The login screen also provides quick-fill options for demonstration.
 
-## Known Limitations
-
-1. **DNS Rebinding (TOCTOU):** `validateHealthUrl` resolves DNS immediately before dispatching `fetch` and blocks redirects (`redirect: 'manual'`), stopping static private-IP records and redirect bypasses, but does not pin the resolved IP at the TCP socket dial layer against sub-second DNS rebinding.
-2. **Single-Instance In-Process Scheduler:** Monitor (`60s`) and SLA (`30s`) loops run in-process via `setInterval` guarded by in-memory mutexes. Multi-instance horizontal scaling would require a distributed lease or external worker queue.
-3. **Free-Tier Hosting Sleep:** On Render's free tier, the instance sleeps after 15 minutes of inactivity, pausing background health sweeps and SLA breach scans until the next request wakes the container.
+**Security note:** These are development demonstration credentials. Change or remove default credentials before using a public deployment.
 
 ---
 
-## AI Development Workflow (Antigravity & Code0)
+## 🧪 Testing and Quality Assurance
 
-This project separates AI contributions transparently:
+OpsPilot includes automated tests for important backend workflows and API behaviour.
 
-### 1. Antigravity (Full-Stack Engineering & Test Harness)
-Used as an engineering pair programmer across Phases 0–7 and final feature completion to design, implement, debug, and verify:
-- Express + Mongoose backend (`models`, `services`, `controllers`, `validators`, `middleware`), replica-set transactions, SSRF protection, dependency graph algorithms, monitoring/SLA jobs, analytics aggregation, text-index similarity search, and seed tooling.
-- Modern React + Vite + Tailwind + TanStack Query UI (`10s` polling, mobile drawer/cards, SLA countdowns, filter/pagination bar, and analytics cards).
-- Jest + Supertest + `MongoMemoryReplSet` test suites (`50` passing tests), live browser QA verification, and GitHub Actions CI.
+### Run the checks
 
-### 2. Code0 VS Code Extension (`docs/CODE0_LOG.md`)
-[docs/CODE0_LOG.md](docs/CODE0_LOG.md) provides a structured 4-entry engineering log template for the **Code0 VS Code Extension** (`frigga.code0`) covering independent Code0 review, verification, and extension notes across:
-1. **Similar Past Incidents** (`server/src/models/Incident.js` & `server/src/services/incident.service.js`)
-2. **Reliability Analytics Aggregation** (`server/src/services/analytics.service.js`)
-3. **Incident Filter & Pagination Component** (`client/src/features/incidents/IncidentFilterBar.jsx`)
-4. **SLA Deadline Unit Tests** (`server/tests/sla.test.js`)
+```powershell
+npm run lint
+```
+
+```powershell
+npm test
+```
+
+```powershell
+npm run build
+```
+
+### Testing coverage
+
+| Area            | Scenarios                                               |
+| --------------- | ------------------------------------------------------- |
+| Authentication  | Signup, login, cookies and disabled-user protection     |
+| RBAC            | Admin, engineer and viewer permissions                  |
+| Services        | CRUD operations and validation                          |
+| SSRF protection | Private IPs, DNS resolution and redirects               |
+| Dependencies    | Cycle detection and multi-hop blast radius              |
+| Incidents       | Lifecycle transitions and required resolution notes     |
+| Concurrency     | Stale version conflict handling                         |
+| Timeline        | Incident event consistency and append-only protections  |
+| Monitoring      | Consecutive failures, recovery and duplicate prevention |
+| SLA             | Deadline calculation, breach detection and escalation   |
+| Analytics       | MTTA, MTTR and SLA metrics                              |
+| Seed            | Sample data creation and verification                   |
+
+The automated test environment uses Jest, Supertest and an in-memory MongoDB replica set for transaction-related testing.
+
+---
+
+## 🖥️ Screenshots and Demonstration
+
+### Project Walkthrough
+
+🎬 [**Watch the OpsPilot Demonstration**](https://drive.google.com/file/d/1mLjhUGzDcjvAr50YUGapIM4XrJcJWTg6/view?usp=sharing)
+
+### Application Screenshots
+
+Add actual screenshots to the repository under `docs/screenshots/` and uncomment the corresponding image entries below.
+
+| Screen           | Description                              |
+| ---------------- | ---------------------------------------- |
+| Login            | Authentication and demo account access   |
+| Dashboard        | Service health and incident overview     |
+| Services         | Service registry and health status       |
+| Service Details  | Dependencies and blast-radius analysis   |
+| Incidents        | Incident listing and filtering           |
+| Incident Details | Workflow, SLA countdown and timeline     |
+| Admin Console    | Users, teams and administrative controls |
+
+Example screenshot embedding:
+
+```markdown
+![OpsPilot Dashboard](docs/screenshots/dashboard.png)
+
+![Incident Management](docs/screenshots/incidents.png)
+
+![Service Details](docs/screenshots/service-details.png)
+```
+
+---
+
+## ⚠️ Known Limitations
+
+OpsPilot documents the following engineering limitations:
+
+### 1. DNS Rebinding (TOCTOU)
+
+Health-check URLs are validated through DNS resolution immediately before the request and redirects are blocked. However, resolved IP addresses are not pinned at the TCP socket connection layer. A DNS rebinding race condition is therefore still possible.
+
+### 2. Single-instance background scheduling
+
+Monitoring and SLA jobs currently run inside the application process using scheduled intervals and in-memory mutex protection.
+
+A horizontally scaled production deployment would require distributed locking or an external worker system.
+
+### 3. Free-tier hosting behaviour
+
+On a free Render instance, the service may sleep after inactivity. During sleep, scheduled monitoring and SLA scans are paused until the instance wakes up.
+
+These limitations are documented to make future production improvements clear.
+
+---
+
+## 🤖 AI-Assisted Development
+
+AI tools were used as development assistance during the engineering process, with implementation review and independent validation treated as important parts of the workflow.
+
+### Antigravity — Engineering Assistance
+
+Antigravity was used as an engineering pair-programming assistant for planning, implementation, debugging and development support.
+
+Areas of assistance included:
+
+- Backend architecture and API development.
+- Mongoose models and database operations.
+- Authentication and role-based authorization.
+- Incident lifecycle and SLA logic.
+- Monitoring and dependency graph implementation.
+- React components and application UI.
+- Automated testing and debugging.
+
+### Code0 — VS Code Extension
+
+The assessment specifically requests documentation of 3–5 activities completed with the Code0 VS Code extension.
+
+The project includes:
+
+`docs/CODE0_LOG.md`
+
+This file is intended to document the actual Code0 activities, including:
+
+1. The task and development context.
+2. How Code0 assisted.
+3. What was independently verified.
+4. The outcome and relevant changes.
+
+**Important:** Record only tasks actually performed with Code0. Antigravity assistance and independent testing should not be represented as Code0 usage.
+
+---
+
+## 🔮 Future Improvements
+
+Potential next steps for evolving OpsPilot include:
+
+- Distributed background job scheduling.
+- Real-time incident updates using WebSockets.
+- Email and messaging-based alert notifications.
+- Advanced service dependency visualization.
+- Historical reliability trends and reporting.
+- More extensive integration and end-to-end testing.
+- Production-grade DNS-to-socket IP pinning for health checks.
+- Centralized observability and structured logging.
+
+---
+
+## 👨‍💻 About the Developer
+
+**Vinay Babannavar**
+
+Final-year Computer Science and Engineering student at T. John Institute of Technology, Bengaluru, graduating in 2027.
+
+Interested in full-stack development, backend engineering, AI/ML and building practical software solutions.
+
+\<p>
+&#x20; \<a href="[https://github.com/vinaybabannavar-create](https://github.com/vinaybabannavar-create)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-vinaybabannavar--create-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-vinaybabannavar--create-181717?style=for-the-badge\&logo=github)" />
+&#x20; \</a>
+&#x20; \<a href="[https://www.linkedin.com/in/vinay-babannavar-0057b6339](https://www.linkedin.com/in/vinay-babannavar-0057b6339)">
+&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-Vinay_Babannavar-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Vinay_Babannavar-0A66C2?style=for-the-badge\&logo=linkedin)" />
+&#x20; \</a>
+\</p>
+
+---
+
+\<div align="center">
+
+### Built with engineering discipline and a focus on reliability.
+
+**OpsPilot — Understand incidents. Protect services. Improve reliability.**
+
+\</div>
